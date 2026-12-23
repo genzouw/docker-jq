@@ -34,26 +34,26 @@ docker pull genzouw/jq
 **Please refer to the official website of [jq](https://stedolan.github.io/jq) for how to use [jq](https://stedolan.github.io/jq) command.**
 
 ```bash
-$ echo '{ "x":1, "y":"c" }' | docker run -i genzouw/jq .
+$ echo '{ "x":1, "y":"c" }' | docker run -i --rm genzouw/jq .
 {
   "x": 1,
   "y": "c"
 }
 
-$ echo '{ "x":1, "y":"c" }' | docker run -i genzouw/jq -c .
+$ echo '{ "x":1, "y":"c" }' | docker run -i --rm genzouw/jq -c .
 {"x":1,"y":"c"}
 
-$ echo '{ "x":1, "y":"c" }' | docker run -i genzouw/jq -c .y
+$ echo '{ "x":1, "y":"c" }' | docker run -i --rm genzouw/jq -c .y
 "c"
 
-$ echo '{ "x":1, "y":"c" }' | docker run -i genzouw/jq -rc .y
+$ echo '{ "x":1, "y":"c" }' | docker run -i --rm genzouw/jq -rc .y
 c
 ```
 
 It is more convenient to put the following aliases in the `~/.bashrc` or `~/.zshrc` file.
 
 ```bash
-alias jq='docker run -i genzouw/jq'
+alias jq='docker run -i --rm genzouw/jq'
 ```
 
 ## License
