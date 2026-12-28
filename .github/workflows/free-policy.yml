@@ -3,8 +3,8 @@ name: free-policy
 # 本ワークフローは genzouw/ci-workflows の reusable workflow を呼び出す薄いスタブ。
 # ロジックの実体・変更は ci-workflows 側で一元管理する (トリガー定義のみここで持つ)。
 # 参照 SHA の更新は Renovate (github-actions manager) が自動で PR を出す。
-# 将来 必須チェック (context: "free-policy / Free-only policy check") にする想定のため
-# paths フィルタは付けない (フィルタで skip されると context が報告されずマージできなくなる)。
+# 必須チェック (context: "free-policy / Free-only policy check") のため paths フィルタ禁止。
+# (フィルタで skip されると context が報告されずマージできなくなる)
 on:
   push:
     branches: [main, master]
